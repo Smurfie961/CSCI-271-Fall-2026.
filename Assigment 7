@@ -1,2 +1,57 @@
-This code has two parts one where it searches for an index to whatever number the user asked for. 
-The second part is asking to track how many grades, prints them out, takes the average and the highest.
+#include <iostream>
+using namespace std;
+
+// Binary search function goes BEFORE main()
+int binarySearch(const int arr[], int SIZE, int target)
+{
+    int low = 0;
+    int high = SIZE - 1;
+
+    while (low <= high)
+    {
+
+        int mid = (low + high) / 2;
+
+        if (arr[mid] == target)
+        {
+            return mid; 
+        }
+        else if (arr[mid] < target)
+        {
+            low = mid + 1; 
+        }
+        else
+        {
+            high = mid - 1; 
+        }
+    }
+
+    return -1; // Number not found
+}
+
+int main()
+{
+    const int SIZE = 8;
+
+    int arr[SIZE] = {11, 22, 33, 44, 55, 66, 77, 88};
+
+    int target;
+
+    cout << "Enter a number to search for: ";
+    cin >> target;
+
+    // Calls the binary search function
+    int foundIndex = binarySearch(arr, SIZE, target);
+
+    if (foundIndex != -1)
+    {
+        cout << "Number found at index: " << foundIndex << endl;
+    }
+    else
+    {
+        cout << "Number not found." << endl;
+    }
+
+    return 0;
+}
+
