@@ -7,18 +7,18 @@ int binarySearch(const int arr[], int SIZE, int target)
     int low = 0;
     int high = SIZE - 1;
 
-    while (low <= high)
+    while (low <= high)// this searches every element.
     {
 
         int mid = (low + high) / 2;
 
         if (arr[mid] == target)
         {
-            return mid; 
+            return mid; // if target is found in the middle search ends
         }
         else if (arr[mid] < target)
         {
-            low = mid + 1; 
+            low = mid + 1; // if target is greater than it searches higher  the low now being the mid.
         }
         else
         {
